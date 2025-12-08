@@ -135,7 +135,7 @@ void listarLibros(libro *libro, int total){
     printf("\n# | ID \t | Titulo\t | Autor\t | Año | Total | Disp | Prest\n");
 
     for(int i = 0; i < total; i++){
-        printf("%d | %d \t | %s\t | %s\t  | %d | %d | %d | %d\n",
+        printf("%d | %d | %s | %s  | %d | %d | %d | %d\n",
             i,
             libro[i].ID,
             libro[i].Titulo,
@@ -312,3 +312,4 @@ void eliminarLibro(libro libro[], int *total){
 
     printf("Libro eliminado correctamente.\n");
 }
+
