@@ -17,7 +17,7 @@ float floatPositivo(){
         aux = scanf("%f",&num);
         if(aux!=1 || num<0){
             printf("El dato ingresado es incorrecto\n");
-            printf("Vuelva a ingresarlo\n");
+            printf("Vuelva a ingresarlo: \n");
         }
     }while(aux!=1 || num<0);
     return num;
@@ -31,7 +31,7 @@ int intPositivo(){
         aux = scanf("%d",&num);
         if(aux!=1 || num<0){
             printf("El dato ingresado es incorrecto\n");
-            printf("Vuelva a ingresarlo\n");
+            printf("Vuelva a ingresarlo: \n");
         }
     }while(aux!=1 || num<0);
     return num;
@@ -53,67 +53,76 @@ int menu(){
 }
 
 void agregarLibro(libro *libro, int *total){
-    if(*total >= 10){
-        printf("La biblioteca está llena.\n");
-        return;
-    }
-
-    printf("\nIngrese ID del libro: ");
-    int idNuevo = intPositivo();
-
-    for (int i = 0; i < *total; i++) {
-        if (libro[i].ID == idNuevo) {
-            printf("ID repetido\n");
+    int continuar=1;
+    do{
+        if(*total >= 10){
+            printf("La biblioteca esta llena.\n");
             return;
         }
-    }
+        int repetido, idNuevo;
+        do{ 
+            
+            repetido = 0;
+            printf("\nIngrese ID del libro: ");
+            idNuevo = intPositivo();
 
-    libro[*total].ID = idNuevo;
+            for (int i = 0; i < *total; i++) {
+                if (libro[i].ID == idNuevo) {
+                    repetido = 1;
+                    printf("ID repetido. Ingrese un ID diferente\n");
+                    break;
+                }
+            }
+        } while (repetido ==1);    
+        libro[*total].ID = idNuevo;
 
-    printf("Ingrese Titulo del libro: \n");
-    fflush(stdin);
-    leerCadena(libro[*total].Titulo, 100);
-
-    do {
-        printf("Ingrese Autor del libro: \n");
+        printf("Ingrese Titulo del libro: \n");
         fflush(stdin);
-        leerCadena(libro[*total].Autor, 50);
+        leerCadena(libro[*total].Titulo, 100);
 
-        if (!soloLetras(libro[*total].Autor)) {
-            printf("Solo letras\n");
-        }
-    } while (!soloLetras(libro[*total].Autor));
+        do {
+            printf("Ingrese Autor del libro: \n");
+            fflush(stdin);
+            leerCadena(libro[*total].Autor, 50);
 
-    do {
-        printf("Ingrese Año de Publicacion:\n ");
-        libro[*total].AñoPublicacion = intPositivo();
+            if (!soloLetras(libro[*total].Autor)) {
+                printf("Solo letras\n");
+            }
+        } while (!soloLetras(libro[*total].Autor));
 
-        if (libro[*total].AñoPublicacion < 1000 || libro[*total].AñoPublicacion > 9999) {
-            printf("Error\n");
-        }
-    } while (libro[*total].AñoPublicacion < 1000 || libro[*total].AñoPublicacion > 9999);
+        do {
+            printf("Ingrese Año de Publicacion:\n ");
+            libro[*total].AñoPublicacion = intPositivo();
 
-    printf("Ingrese la cantidad total de libros: \n");
-    libro[*total].CantidadTotal = intPositivo();
+            if (libro[*total].AñoPublicacion < 1000 || libro[*total].AñoPublicacion > 2025) {
+                printf("Error. Ingrese un año valido\n");
+            }
+        } while (libro[*total].AñoPublicacion < 1000 || libro[*total].AñoPublicacion > 2025);
 
-    do {
-        printf("¿Cuantos estan disponibles?: \n");
-        libro[*total].Disponibles = intPositivo();
+        printf("Ingrese la cantidad total de libros: \n");
+        libro[*total].CantidadTotal = intPositivo();
 
-        if (libro[*total].Disponibles > libro[*total].CantidadTotal) {
-            printf("Error\n");
-        }
-    } while (libro[*total].Disponibles > libro[*total].CantidadTotal);
+        do {
+            printf("Cuantos libros estan disponibles?: \n");
+            libro[*total].Disponibles = intPositivo();
 
-    libro[*total].Prestados = libro[*total].CantidadTotal - libro[*total].Disponibles;
+            if (libro[*total].Disponibles > libro[*total].CantidadTotal) {
+                printf("Error\n");
+            }
+        } while (libro[*total].Disponibles > libro[*total].CantidadTotal);
 
-    if (libro[*total].Prestados > 0)
-        strcpy(libro[*total].Estado, "Prestado");
-    else
-        strcpy(libro[*total].Estado, "Disponible");
+        libro[*total].Prestados = libro[*total].CantidadTotal - libro[*total].Disponibles;
 
-    (*total)++;
-    printf("Libro agregado correctamente.\n");
+        if (libro[*total].Prestados > 0)
+            strcpy(libro[*total].Estado, "Prestado");
+        else
+            strcpy(libro[*total].Estado, "Disponible");
+
+        (*total)++;
+        printf("Libro agregado correctamente.\n");
+        printf("Desea añadir otro libro (1.Si / 2.No): \n");
+        continuar = intPositivo();
+    }while (continuar==1);
 }
 
 
@@ -123,10 +132,10 @@ void listarLibros(libro *libro, int total){
         return;
     }
 
-    printf("\n# | ID | Titulo | Autor | Año | Total | Disp | Prest\n");
+    printf("\n# | ID \t | Titulo\t | Autor\t | Año | Total | Disp | Prest\n");
 
     for(int i = 0; i < total; i++){
-        printf("%d | %d | %s | %s | %d | %s | %d | %d | %d\n",
+        printf("%d | %d \t | %s\t | %s\t  | %d | %d | %d | %d\n",
             i,
             libro[i].ID,
             libro[i].Titulo,
@@ -185,12 +194,14 @@ void buscarLibro(libro libro[], int total){
     }
 
     printf("\nLibro encontrado:\n");
-    printf("ID: %d | Titulo: %s | Autor: %s | Año: %d | Estado: %s\n",
+    printf("ID: %d | Titulo: %s | Autor: %s | Año: %d | Total %d | Estado Disponible: %d | Estado Prestado: %d\n",
            libro[pos].ID,
            libro[pos].Titulo,
            libro[pos].Autor,
            libro[pos].AñoPublicacion,
-           libro[pos].Estado);
+           libro[pos].CantidadTotal,
+           libro[pos].Disponibles,
+           libro[pos].Prestados);
 }
 
 void actualizarEstadoLibro(libro libro[], int total){
@@ -214,7 +225,54 @@ void actualizarEstadoLibro(libro libro[], int total){
         printf("Ingrese Titulo: ");
         leerCadena(titulo, 100);
         pos = buscarLibroTitulo(libro, total, titulo);
+    }else {
+        printf("Opcion invalida.\n");
+        return;
     }
+
+    if (pos == -1) {
+        printf("Libro no encontrado.\n");
+        return;
+    }
+    printf("\nLibro encontrado:\n");
+    printf("Titulo: %s\n", libro[pos].Titulo);
+    printf("Total: %d | Disponibles: %d | Prestados: %d\n",
+           libro[pos].CantidadTotal,
+           libro[pos].Disponibles,
+           libro[pos].Prestados);
+
+    printf("\nEscoja una opcion: \n");
+    printf("1. Prestar libro\n");
+    printf("2. Devolver libro\n");
+    printf("Opcion: ");
+    int accion = intPositivo();
+
+    if (accion == 1) {
+        if (libro[pos].Disponibles > 0) {
+            libro[pos].Disponibles--;
+            libro[pos].Prestados++;
+            printf("Libro prestado correctamente.\n");
+        } else {
+            printf("No hay libros disponibles para prestar.\n");
+        }
+
+    } else if (accion == 2) {
+        if (libro[pos].Prestados > 0) {
+            libro[pos].Disponibles++;
+            libro[pos].Prestados--;
+            printf("Libro devuelto correctamente.\n");
+        } else {
+            printf("No hay libros prestados para devolver.\n");
+        }
+
+    } else {
+        printf("Opcion invalida.\n");
+        return;
+    }
+
+    printf("Estado actualizado: Disponibles: %d | Prestados: %d\n",
+           libro[pos].Disponibles,
+           libro[pos].Prestados);
 }
 
 int soloLetras(char cadena[]) {
@@ -228,25 +286,26 @@ int soloLetras(char cadena[]) {
     return 1;
 }
 
-void eliminarLibro(libro libros[], int *total) {
+void eliminarLibro(libro libro[], int *total){
+    int pos;
+
     if (*total == 0) {
         printf("No hay libros registrados.\n");
         return;
     }
 
-    int id, pos;
-    printf("Ingrese ID del libro a eliminar: ");
-    id = intPositivo();
+    listarLibros(libro, *total);
 
-    pos = buscarLibroID(libros, *total, id);
+    printf("\nIngrese el numero del libro a eliminar: ");
+    pos = intPositivo();
 
-    if (pos == -1) {
-        printf("Libro no encontrado.\n");
+    if (pos < 0 || pos >= *total) {
+        printf("opcion invalida \n");
         return;
     }
 
     for (int i = pos; i < (*total - 1); i++) {
-        libros[i] = libros[i + 1];
+        libro[i] = libro[i + 1];
     }
 
     (*total)--;
