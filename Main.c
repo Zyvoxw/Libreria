@@ -33,7 +33,7 @@ int main() {
             break;
 
         case 6:
-            printf("Saliendo del programa...\n");
+            printf("Fin del programa...\n");
             break;
 
         default:
@@ -44,3 +44,4 @@ int main() {
 
     return 0;
 }
+
