@@ -132,7 +132,7 @@ void listarLibros(libro *libro, int total){
         return;
     }
 
-    printf("\n# | ID \t | Titulo\t | Autor\t | Año | Total | Disp | Prest\n");
+    printf("\n# | ID \t | Titulo\t | Autor\t | Año | Total | Disponible | Prestado\n");
 
     for(int i = 0; i < total; i++){
         printf("%d | %d | %s | %s  | %d | %d | %d | %d\n",
@@ -312,4 +312,5 @@ void eliminarLibro(libro libro[], int *total){
 
     printf("Libro eliminado correctamente.\n");
 }
+
 
